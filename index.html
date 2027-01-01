@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap" rel="stylesheet">
-  <!-- "?v=3" makes browsers load the new CSS instead of a saved old copy -->
-  <link href="style.css?v=3" rel="stylesheet">
+  <!-- "?v=4" makes browsers load the new CSS instead of a saved old copy -->
+  <link href="style.css?v=4" rel="stylesheet">
   <script>
     // Choose dark or light before the page is drawn
     (function () {
@@ -100,8 +100,10 @@
       <p>Describe what you are seeing on your crop, in your soil or in storage, and ask for a solution.</p>
     </div>
 
-    <div class="photo">
-      <img src="Dr.Rijendra.png" width="433" height="577" alt="Rijendra in a white lab coat, looking into a microscope">
+    <div class="photo" id="viewer">
+      <img id="portrait" src="Dr.Rijendra.png" width="433" height="577" alt="Rijendra in a white lab coat, looking into a microscope">
+      <!-- The picture for the chosen topic. The script at the bottom changes it. -->
+      <svg class="view" id="view" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Topic picture" focusable="false"><use id="view-use" href="#i-other"/></svg>
       <svg viewBox="0 0 1000 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
         <rect y="196" width="1000" height="44" fill="#1E5230"/>
         <use href="#plant" transform="translate(20 240) scale(.72)"/><use href="#plant" transform="translate(190 240) scale(.74)"/><use href="#plant" transform="translate(105 240) scale(.64)"/><use href="#plant" transform="translate(275 240) scale(.66)"/><use href="#plant" transform="translate(355 240) scale(.76)"/>
@@ -200,6 +202,74 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
+
+  <!-- Picture viewer. It has its own script tag, so an error in the other script cannot stop it. -->
+  <script>
+    (function () {
+      // To show a real photo for a topic, upload it beside index.html and write its
+      // file name between the quotes, for example 'pests.jpg'. Capital letters matter.
+      // If a name is empty, or the photo does not load, the topic's drawing is shown.
+      var PHOTOS = {
+        'Pests and insects': '',
+        'Plant disease': '',
+        'Soil and fertilizer': '',
+        'Water and irrigation': '',
+        'Harvest and storage': '',
+        'Something else': ''
+      };
+
+      var viewer = document.getElementById('viewer');
+      var portrait = document.getElementById('portrait');
+      var view = document.getElementById('view');
+      var drawing = document.getElementById('view-use');
+      var form = document.getElementById('ask-form');
+      var radios = form.querySelectorAll('input[name="topic"]');
+      var current = null;
+      var photo = null;
+
+      function show() {
+        var picked = null;
+        for (var i = 0; i < radios.length; i++) {
+          radios[i].parentNode.classList.toggle('is-active', radios[i].checked);
+          if (radios[i].checked) picked = radios[i];
+        }
+        var topic = picked ? picked.value : '';
+        if (topic === current) return;
+        current = topic;
+
+        if (photo) { viewer.removeChild(photo); photo = null; }
+        viewer.classList.toggle('is-topic', !!picked);
+        if (!picked) return; // nothing chosen: Rijendra's photo is shown
+
+        drawing.setAttribute('href', picked.parentNode.querySelector('use').getAttribute('href'));
+        view.setAttribute('aria-label', 'Picture for ' + topic);
+        if (PHOTOS[topic]) loadPhoto(topic);
+      }
+
+      // The drawing stays in the frame until the photo has fully loaded
+      function loadPhoto(topic) {
+        var img = new Image();
+        img.className = 'topic-photo';
+        img.alt = topic;
+        img.onload = function () {
+          if (topic !== current || photo) return; // another topic was chosen meanwhile
+          photo = img;
+          viewer.appendChild(img);
+        };
+        img.src = PHOTOS[topic];
+      }
+
+      // If Rijendra's photo does not load, hide the broken image and keep the plants
+      function portraitFailed() { viewer.classList.add('no-portrait'); }
+      portrait.addEventListener('error', portraitFailed);
+      if (portrait.complete && !portrait.naturalWidth) portraitFailed();
+
+      form.addEventListener('change', show);
+      form.addEventListener('reset', function () { setTimeout(show, 0); });
+      window.addEventListener('pageshow', show); // the browser may restore an earlier choice
+      show();
+    })();
+  </script>
 
   <script>
     (function () {
