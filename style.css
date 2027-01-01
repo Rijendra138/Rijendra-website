@@ -1,117 +1,378 @@
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+/* ---------- Colours and sizes ---------- */
+:root {
+  --sky: #cfe7f1;
+  --ink: #16331f;
+  --ink-soft: #47604f;
+  --leaf: #2c6937;
+  --leaf-pale: #eaf4e6;
+  --brinjal: #5a2360;
+  --brinjal-dark: #43184a;
+  --line: #7f9a87;
+  --error: #a3261b;
+
+  /* Height of the portrait. Everything in the picture scales from it. */
+  --portrait: min(76vw, 340px);
+  --gutter: clamp(20px, 5vw, 64px);
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
-  font-family: 'Outfit', sans-serif;
-  background: linear-gradient(#ffdad5, #fff7f9);
+  font-family: 'Anek Latin', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fff;
 }
 
-.contact-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 40px 20px;
-  gap: 40px;
+.defs { position: absolute; }
+
+/* ---------- Layout: phones and tablets first ---------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.contact-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
+.intro {
+  background: var(--sky);
+  padding: 24px max(var(--gutter), calc((100% - 760px) / 2 + var(--gutter))) 8px;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.name span {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+h1 {
+  max-width: 13em;
+  margin-top: 28px;
+  font-size: clamp(2.25rem, 1.5rem + 3.6vw, 3.75rem);
+  font-stretch: 82%;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* ---------- Picture ---------- */
+.scene {
+  position: relative;
+  height: calc(var(--portrait) * 1.04);
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.land {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--portrait) * 1.35);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.portrait {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: var(--portrait);
+}
+
+.plants {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
   width: 100%;
-  max-width: 400px;
+  height: calc(var(--portrait) * 0.34);
 }
 
-.contact-left-title h2 {
-  font-weight: 600;
-  color: #a363aa;
-  font-size: 40px;
-  margin-bottom: 5px;
+/* The circle shows what the microscope sees; it follows the chosen problem */
+.lens {
+  position: absolute;
+  right: calc(var(--portrait) * 0.8);
+  bottom: calc(var(--portrait) * 0.5);
+  width: calc(var(--portrait) * 0.42);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: calc(var(--portrait) * 0.016) solid #fff;
+  border-radius: 50%;
+  background: #fff;
 }
 
-.contact-left-title hr {
-  border: none;
-  width: 120px;
-  height: 5px;
-  background-color: #a363aa;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
-.contact-inputs {
+.view {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 50px;
-  border: none;
-  outline: none;
-  padding-left: 25px;
-  padding-right: 15px;
-  font-weight: 500;
-  color: #555;
-  border-radius: 40px;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.25);
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.contact-left textarea {
-  height: 140px;
-  padding-top: 15px;
-  border-radius: 20px;
+.v-cells { opacity: 1; transform: none; }
+
+body:has(#p-pest:checked) .v-pest,
+body:has(#p-disease:checked) .v-disease,
+body:has(#p-soil:checked) .v-soil,
+body:has(#p-water:checked) .v-water,
+body:has(#p-harvest:checked) .v-harvest,
+body:has(#p-other:checked) .v-other {
+  opacity: 1;
+  transform: none;
 }
 
-.contact-inputs:focus {
-  border: 2px solid #a363aa;
+.beam {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--portrait) * 1.3);
+  height: calc(var(--portrait) * 1.15);
+  fill: #fff;
+  fill-opacity: 0.5;
 }
 
-.contact-inputs::placeholder {
-  color: grey;
+.beam-side { display: none; }
+
+/* ---------- Form ---------- */
+.ask {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px var(--gutter) 56px;
 }
 
-.contact-left button {
-  display: flex;
-  align-items: center;
-  padding: 15px 30px;
-  font-size: 16px;
-  color: #fff;
+form { display: grid; gap: 24px; }
+
+fieldset { min-width: 0; border: 0; }
+
+legend,
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.field small {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  border: none;
-  border-radius: 50px;
-  background: linear-gradient(270deg, #ff994f, #fa6d86);
+}
+
+.problem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 8px 10px;
+  border: 1.5px solid #c4d3c7;
+  border-radius: 34px 10px 10px 34px;
+  font-weight: 500;
+  line-height: 1.15;
   cursor: pointer;
 }
 
-.contact-left button img {
-  height: 15px;
-}
-
-.contact-right {
-  display: flex;
-  justify-content: center;
+.problem input {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 500px;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.contact-right img {
+.problem svg {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.problem:hover { border-color: var(--leaf); }
+
+.problem:has(:checked) {
+  border-color: var(--leaf);
+  background: var(--leaf-pale);
+  box-shadow: inset 0 0 0 1.5px var(--leaf);
+}
+
+.problem:has(:focus-visible) {
+  outline: 3px solid var(--brinjal);
+  outline-offset: 2px;
+}
+
+.row { display: grid; gap: 24px; }
+
+.field { min-width: 0; }
+
+.field input,
+.field textarea {
+  display: block;
   width: 100%;
-  height: auto;
-  border-radius: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
 }
 
-/* Mobile & Tablet layout */
-@media (max-width: 850px) {
-  .contact-container {
-    flex-direction: column;
-    justify-content: center;
-    padding: 30px 20px;
+.field textarea { min-height: 150px; resize: vertical; }
+
+.field ::placeholder { color: #647a6b; opacity: 1; }
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--brinjal);
+  outline: 2px solid var(--brinjal);
+  outline-offset: 0;
+}
+
+.help {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+button {
+  justify-self: start;
+  min-height: 56px;
+  padding: 14px 30px;
+  border: 0;
+  border-radius: 28px;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 650;
+  color: #fff;
+  background: var(--brinjal);
+  cursor: pointer;
+}
+
+button:hover { background: var(--brinjal-dark); }
+
+button:focus-visible {
+  outline: 3px solid var(--brinjal);
+  outline-offset: 3px;
+}
+
+button:disabled { opacity: 0.7; cursor: progress; }
+
+.error { font-weight: 500; color: var(--error); }
+
+.trap { display: none; }
+
+.sent { padding: 24px 0 48px; outline: none; }
+
+.sent svg { width: 96px; height: 96px; border-radius: 50%; }
+
+.sent h2 {
+  margin-top: 20px;
+  font-size: 2rem;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+
+.sent p { margin: 10px 0 24px; overflow-wrap: anywhere; }
+
+/* ---------- Small phones: button fills the width ---------- */
+@media (max-width: 479px) {
+  button { width: 100%; }
+}
+
+@media (max-width: 379px) {
+  .problem { gap: 8px; padding: 8px 6px; font-size: 1rem; }
+  .problem svg { width: 38px; height: 38px; }
+}
+
+/* ---------- Large phones and tablets ---------- */
+@media (min-width: 560px) {
+  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .problem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Laptops and desktops: form left, picture right ---------- */
+@media (min-width: 960px) {
+  :root { --portrait: min(80vh, 45vw, 740px); }
+
+  .page {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    grid-template-rows: auto 1fr;
   }
 
-  .contact-left {
-    max-width: 100%;
+  .intro {
+    grid-area: 1 / 1;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    padding: 40px var(--gutter) 0;
+    background: none;
   }
 
-  .contact-right {
-    max-width: 350px;
+  .ask {
+    grid-area: 2 / 1;
+    max-width: 800px;
+    margin: 0 0 0 auto;
+    padding-top: 32px;
   }
+
+  .scene {
+    grid-area: 1 / 2 / 3 / 3;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .land { height: 100%; }
+
+  .lens {
+    right: calc(var(--portrait) * 0.5);
+    bottom: calc(var(--portrait) * 0.72);
+  }
+
+  .beam-stacked { display: none; }
+  .beam-side { display: block; }
+}
+
+/* Small laptops: two columns of problems so the labels fit */
+@media (min-width: 960px) and (max-width: 1179px) {
+  .problem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view { transition: none; }
 }
