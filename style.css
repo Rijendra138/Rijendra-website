@@ -198,6 +198,21 @@ h1 {
   height: calc(var(--h) * 0.34);
 }
 
+/* Topic picture: fills the frame after a topic button is chosen */
+.photo .view { display: none; }
+
+.photo.is-topic .view,
+.photo .topic-photo {
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo.is-topic > :not(.view):not(.topic-photo),
+.photo.no-portrait #portrait { display: none; }
+
 /* ---------- Glass card ---------- */
 .card {
   padding: clamp(20px, 4vw, 36px);
@@ -280,6 +295,16 @@ legend,
   border-color: var(--green);
   background: var(--chip-on);
 }
+
+/* The open topic. The script adds this class. */
+.chip.is-active {
+  border-color: var(--button);
+  color: #fff;
+  background: var(--button);
+  box-shadow: 0 8px 18px -8px rgba(20, 70, 36, 0.7);
+}
+
+.chip.is-active svg { box-shadow: 0 0 0 2px #fff; }
 
 .chip:has(:focus-visible) {
   outline: 3px solid var(--ring);
