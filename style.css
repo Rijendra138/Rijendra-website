@@ -1,75 +1,117 @@
-*{
+* {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
 }
-body{
-  font-family:'Outfit';
-  background: linear-gradient(#ffdad5,#fff7f9);
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(#ffdad5, #fff7f9);
 }
-.contact-container{
-  height: 100vh;
+
+.contact-container {
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
+  padding: 40px 20px;
+  gap: 40px;
 }
-.contact-left{
+
+.contact-left {
   display: flex;
-  flex-direction:column;
-  align-items:start ;
-  gap: 20px; ;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
 }
-.contact-left-title h2{
+
+.contact-left-title h2 {
   font-weight: 600;
-  color:#a363aa ;
+  color: #a363aa;
   font-size: 40px;
-  margin-bottom: 5px; 
+  margin-bottom: 5px;
 }
-.contact-left-title hr{
-border:none ;
-width: 120px;
-height: 5px;
-background-color:#a363aa ;
-border-radius:10px ;
-margin-bottom: 20px;
+
+.contact-left-title hr {
+  border: none;
+  width: 120px;
+  height: 5px;
+  background-color: #a363aa;
+  border-radius: 10px;
+  margin-bottom: 20px;
 }
-.contact-inputs{
-  width: 400px;
+
+.contact-inputs {
+  width: 100%;
   height: 50px;
   border: none;
   outline: none;
   padding-left: 25px;
+  padding-right: 15px;
   font-weight: 500;
-  color: grey;
+  color: #555;
   border-radius: 40px;
 }
-.contact-left textarea{
+
+.contact-left textarea {
   height: 140px;
   padding-top: 15px;
   border-radius: 20px;
 }
-.contact-inputs :focus{
-border: 2px solid #a363aa;
+
+.contact-inputs:focus {
+  border: 2px solid #a363aa;
 }
-.contact-inputs::placeholder{
-  color:grey;
+
+.contact-inputs::placeholder {
+  color: grey;
 }
-.contact-left button{
- display: flex;
- align-items:center; 
- padding: 15px 30px;
-font-size: 16px;
-color: #fff;
-gap: 10px;
-border: none;
-border-radius: 50px;
-background:linear-gradient(270deg,#ff994f,#fa6d86);
-cursor: pointer;
+
+.contact-left button {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  font-size: 16px;
+  color: #fff;
+  gap: 10px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(270deg, #ff994f, #fa6d86);
+  cursor: pointer;
 }
-.contact-left button img{
+
+.contact-left button img {
   height: 15px;
 }
-.contact-right img{
-  width:633px;
-  height: 777px;
+
+.contact-right {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.contact-right img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Mobile & Tablet layout */
+@media (max-width: 850px) {
+  .contact-container {
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+
+  .contact-left {
+    max-width: 100%;
+  }
+
+  .contact-right {
+    max-width: 350px;
+  }
 }
