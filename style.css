@@ -46,7 +46,7 @@ margin-bottom: 20px;
 .contact-left textarea{
   height: 140px;
   padding-top: 15px;
-border-radius: 2opx;
+  border-radius: 20px;
 }
 .contact-inputs :focus{
 border: 2px solid #a363aa;
