@@ -1,20 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ask Rijendra, Ph.D. about your crop problem</title>
-  <meta name="description" content="Describe your crop, pest, soil or storage problem and ask agriculturist Rijendra, Ph.D. for a solution.">
-  <meta name="theme-color" content="#CFE7F1">
+  <meta name="description" content="Describe your crop, soil or storage problem and ask agriculturist Rijendra, Ph.D. for a solution.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap" rel="stylesheet">
+  <!-- "?v=3" makes browsers load the new CSS instead of a saved old copy -->
+  <link href="style.css?v=3" rel="stylesheet">
+  <script>
+    // Choose dark or light before the page is drawn
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- Drawings that are reused on the page -->
-  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- Small drawings used by the topic chips and the photo frame -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <g id="leaf">
         <path d="M0 0C-14-6-31-20-27-38C-33-48-24-62-17-68C-12-80-5-88 0-94C5-88 12-80 17-68C24-62 33-48 27-38C31-20 14-6 0 0Z"/>
@@ -31,144 +40,107 @@
         <g fill="#27633A"><use href="#leaf" transform="translate(-6 -30) rotate(-66)"/><use href="#leaf" transform="translate(6 -30) rotate(64)"/><use href="#leaf" transform="translate(0 -30) rotate(-20)"/><use href="#leaf" transform="translate(0 -30) rotate(24)"/></g>
         <g fill="#1E5230"><use href="#leaf" transform="translate(-10 10) rotate(-58)"/><use href="#leaf" transform="translate(10 10) rotate(56)"/><use href="#leaf" transform="translate(0 10)"/></g>
       </g>
-      <g id="row">
-        <use href="#plant" transform="translate(0 240) scale(.72)"/><use href="#plant" transform="translate(84 240) scale(.64)"/><use href="#plant" transform="translate(160 240) scale(.76)"/><use href="#plant" transform="translate(246 240) scale(.66)"/><use href="#plant" transform="translate(326 240) scale(.72)"/>
-        <use href="#brinjal" transform="translate(40 160) rotate(10)"/><use href="#brinjal" transform="translate(124 168) rotate(-8)"/><use href="#brinjal" transform="translate(284 162) rotate(6)"/>
-      </g>
-      <path id="hill" d="M-2200 40C-1900-10-1650 70-1350 30S-850-20-550 20S-50 60 250 10S800-50 1300-20V1000H-2200Z"/>
-      <pattern id="cells" width="17" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
-        <path d="M8.5 1L16 5.5V14.5L8.5 19L1 14.5V5.5ZM0 16L7.5 20.5V29.5L0 34L-7.5 29.5V20.5ZM17 16L24.5 20.5V29.5L17 34L9.5 29.5V20.5ZM0-14L7.5-9.5V-.5L0 4L-7.5-.5V-9.5ZM17-14L24.5-9.5V-.5L17 4L9.5-.5V-9.5Z" fill="#A5D277"/>
-        <path d="M6 8h.1M11 13h.1M3 25h.1M13 23h.1" stroke="#4B8A3E" stroke-width="3" stroke-linecap="round"/>
-      </pattern>
-      <symbol id="view-cells" viewBox="0 0 100 100">
-        <rect width="100" height="100" fill="#5E9C4B"/>
-        <rect width="100" height="100" fill="url(#cells)"/>
-      </symbol>
-      <symbol id="view-pest" viewBox="0 0 100 100">
+      <symbol id="i-pest" viewBox="0 0 100 100">
         <rect width="100" height="100" fill="#8CC26A"/>
-        <path d="M-5 95L105 5M30 66L26 20M52 48L50 2M40 58L88 74M62 40L104 50" stroke="#B9DE97" stroke-width="4" fill="none"/>
-        <path d="M70 8C84 4 92 14 86 24C78 32 66 22 70 8Z" fill="#DDF0C6"/>
-        <g transform="rotate(-38 48 54)">
-          <path d="M30 42L16 34M28 54H12M30 66L16 76M66 42L80 34M68 54H84M66 66L80 76M42 28L36 14M54 28L60 14" stroke="#2A1D18" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-          <circle cx="48" cy="31" r="10" fill="#2A1D18"/>
+        <g transform="rotate(-38 50 52)">
+          <path d="M30 42L14 34M28 54H10M30 66L14 76M66 42L82 34M68 54H86M66 66L82 76" stroke="#2A1D18" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="48" cy="31" r="11" fill="#2A1D18"/>
           <ellipse cx="48" cy="56" rx="21" ry="25" fill="#D8442B"/>
-          <path d="M48 32V81" stroke="#2A1D18" stroke-width="2.6"/>
-          <g fill="#2A1D18"><circle cx="38" cy="46" r="4"/><circle cx="58" cy="46" r="4"/><circle cx="36" cy="61" r="4.4"/><circle cx="60" cy="61" r="4.4"/></g>
+          <path d="M48 32V81" stroke="#2A1D18" stroke-width="3"/>
+          <g fill="#2A1D18"><circle cx="38" cy="46" r="4.5"/><circle cx="58" cy="46" r="4.5"/><circle cx="36" cy="61" r="4.5"/><circle cx="60" cy="61" r="4.5"/></g>
         </g>
       </symbol>
-      <symbol id="view-disease" viewBox="0 0 100 100">
+      <symbol id="i-disease" viewBox="0 0 100 100">
         <rect width="100" height="100" fill="#7DB65C"/>
-        <path d="M50-5V105M50 30L10 8M50 30L90 8M50 62L6 40M50 62L94 40M50 92L12 74M50 92L88 74" stroke="#AAD488" stroke-width="4" fill="none"/>
-        <g fill="#EBD35B"><circle cx="30" cy="35" r="17"/><circle cx="70" cy="58" r="20"/><circle cx="36" cy="78" r="12"/><circle cx="74" cy="20" r="10"/></g>
-        <g fill="#8A5A2B"><circle cx="30" cy="35" r="11"/><circle cx="70" cy="58" r="14"/><circle cx="36" cy="78" r="7"/><circle cx="74" cy="20" r="6"/></g>
-        <g fill="#4F2F18"><circle cx="30" cy="35" r="5"/><circle cx="70" cy="58" r="7"/></g>
+        <path d="M50 0V100M50 34L10 12M50 34L90 12M50 70L6 48M50 70L94 48" stroke="#AAD488" stroke-width="5"/>
+        <g fill="#EBD35B"><circle cx="31" cy="36" r="18"/><circle cx="68" cy="62" r="21"/></g>
+        <g fill="#8A5A2B"><circle cx="31" cy="36" r="11"/><circle cx="68" cy="62" r="14"/></g>
       </symbol>
-      <symbol id="view-soil" viewBox="0 0 100 100">
+      <symbol id="i-soil" viewBox="0 0 100 100">
         <rect width="100" height="100" fill="#CFE7F1"/>
-        <rect y="34" width="100" height="66" fill="#6B4226"/>
-        <path d="M0 62Q25 56 50 62T100 62V100H0Z" fill="#8A5A35"/>
-        <path d="M0 84Q25 78 50 84T100 84V100H0Z" fill="#B07F4F"/>
-        <path d="M50 34V80M50 44L32 58M50 50L70 64M50 62L38 74M32 58L24 72M70 64L76 78" stroke="#F1DFC0" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-        <path d="M50 35V18" stroke="#3C8550" stroke-width="4"/>
-        <path d="M50 22C38 22 30 14 30 6C42 6 50 12 50 22ZM50 20C62 20 70 12 70 4C58 4 50 10 50 20Z" fill="#3C8550"/>
+        <rect y="36" width="100" height="64" fill="#6B4226"/>
+        <path d="M0 76Q25 70 50 76T100 76V100H0Z" fill="#9A6A40"/>
+        <path d="M50 36V82M50 46L32 60M50 52L70 66" stroke="#F1DFC0" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M50 36V22C38 22 28 16 28 6C42 6 50 12 50 22C50 12 58 6 72 6C72 16 62 22 50 22" fill="#3C8550" stroke="#3C8550" stroke-width="3"/>
       </symbol>
-      <symbol id="view-water" viewBox="0 0 100 100">
+      <symbol id="i-water" viewBox="0 0 100 100">
         <rect width="100" height="100" fill="#3F8FB5"/>
-        <path d="M0 70Q12 62 25 70T50 70T75 70T100 70V100H0Z" fill="#2B7399"/>
-        <path d="M0 84Q12 76 25 84T50 84T75 84T100 84V100H0Z" fill="#1F5C7D"/>
-        <path d="M50 12C62 30 70 40 70 51A20 20 0 0 1 30 51C30 40 38 30 50 12Z" fill="#E4F4FA"/>
-        <path d="M39 50A11 11 0 0 0 48 61" stroke="#3F8FB5" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        <path d="M18 22C23 30 26 34 26 39A8 8 0 0 1 10 39C10 34 13 30 18 22ZM82 20C87 28 90 32 90 37A8 8 0 0 1 74 37C74 32 77 28 82 20Z" fill="#A9D6E8"/>
+        <path d="M0 76Q12 68 25 76T50 76T75 76T100 76V100H0Z" fill="#1F5C7D"/>
+        <path d="M50 14C64 34 72 43 72 55A22 22 0 0 1 28 55C28 43 36 34 50 14Z" fill="#E4F4FA"/>
       </symbol>
-      <symbol id="view-harvest" viewBox="0 0 100 100">
+      <symbol id="i-harvest" viewBox="0 0 100 100">
         <rect width="100" height="100" fill="#F3C860"/>
-        <use href="#brinjal" transform="translate(32 22) rotate(-12) scale(.8)"/>
-        <use href="#brinjal" transform="translate(68 22) rotate(12) scale(.8)"/>
-        <use href="#brinjal" transform="translate(50 18) scale(.86)"/>
-        <path d="M8 56H92V102H8Z" fill="#A8703C"/>
-        <path d="M8 56H92V67H8ZM8 72H92V83H8Z" fill="#C98F55"/>
-        <path d="M18 56H25V100H18ZM75 56H82V100H75Z" fill="#8A5A2B"/>
+        <use href="#brinjal" transform="translate(34 24) rotate(-10) scale(.8)"/>
+        <use href="#brinjal" transform="translate(66 24) rotate(10) scale(.8)"/>
+        <path d="M10 56H90V100H10Z" fill="#A8703C"/>
+        <path d="M10 56H90V68H10ZM10 75H90V87H10Z" fill="#C98F55"/>
       </symbol>
-      <symbol id="view-other" viewBox="0 0 100 100">
-        <rect width="100" height="100" fill="#E3EFDA"/>
+      <symbol id="i-other" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="#DCEBD2"/>
         <path d="M0 78Q50 66 100 78V100H0Z" fill="#6B4226"/>
-        <path d="M50 74V42" stroke="#37783F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 74V42" stroke="#37783F" stroke-width="6"/>
         <path d="M50 46C28 46 16 32 16 16C38 16 50 28 50 46Z" fill="#438648"/>
-        <path d="M50 54C70 54 84 42 84 26C62 26 50 36 50 54Z" fill="#62A062"/>
+        <path d="M50 56C70 56 84 44 84 28C62 28 50 38 50 56Z" fill="#62A062"/>
       </symbol>
     </defs>
   </svg>
 
+  <header class="top">
+    <p class="name">Rijendra, Ph.D.<span>Professional agriculturist</span></p>
+    <button type="button" class="theme" id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </header>
+
   <main class="page">
 
-    <header class="intro">
-      <p class="name">Rijendra, Ph.D.<span>Professional agriculturist</span></p>
+    <div class="intro">
       <h1>Something wrong in your field? Ask Rijendra.</h1>
-      <p class="lead">Describe what you are seeing on your crop, in your soil or in storage, and ask for a solution.</p>
-    </header>
+      <p>Describe what you are seeing on your crop, in your soil or in storage, and ask for a solution.</p>
+    </div>
 
-    <!-- Picture: terraced fields, microscope view and portrait -->
-    <div class="scene">
-      <svg class="land" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
-        <g id="peaks">
-          <path fill="#B4D3E0" d="M-20 560L90 430L150 480L270 330L350 420L420 375L560 520L660 420L740 480L850 370L1020 540V1000H-20Z"/>
-          <path fill="#F4FAFC" d="M270 330L350 420L322 412L300 432L276 398L250 418L222 390ZM850 370L906 426L880 420L858 440L836 412L806 428ZM90 430L122 458L100 456L84 470L60 466Z"/>
-        </g>
-        <use href="#peaks" x="-1000"/><use href="#peaks" x="-2000"/>
-        <g stroke-width="5">
-          <use href="#hill" x="0" y="515" fill="#9CC7A0" stroke="#C3DFBF"/>
-          <use href="#hill" x="-70" y="551" fill="#86B98A" stroke="#B3D5AC"/>
-          <use href="#hill" x="60" y="593" fill="#74AD74" stroke="#A6CC96"/>
-          <use href="#hill" x="-130" y="641" fill="#62A062" stroke="#9CC486"/>
-          <use href="#hill" x="20" y="695" fill="#519353" stroke="#8BB974"/>
-          <use href="#hill" x="110" y="755" fill="#438648" stroke="#7BAC66"/>
-          <use href="#hill" x="-50" y="821" fill="#37783F" stroke="#69A05A"/>
-          <use href="#hill" x="70" y="893" fill="#2C6937" stroke="#579150"/>
-        </g>
-      </svg>
-
-      <svg class="beam beam-stacked" viewBox="0 0 130 115" aria-hidden="true" focusable="false"><path d="M29 65L84.8 66.5L29 23Z"/></svg>
-      <svg class="beam beam-side" viewBox="0 0 130 115" aria-hidden="true" focusable="false"><path d="M39 30L84.8 66.5L79 29Z"/></svg>
-
-      <div class="lens" aria-hidden="true">
-        <svg class="view v-cells"><use href="#view-cells"/></svg>
-        <svg class="view v-pest"><use href="#view-pest"/></svg>
-        <svg class="view v-disease"><use href="#view-disease"/></svg>
-        <svg class="view v-soil"><use href="#view-soil"/></svg>
-        <svg class="view v-water"><use href="#view-water"/></svg>
-        <svg class="view v-harvest"><use href="#view-harvest"/></svg>
-        <svg class="view v-other"><use href="#view-other"/></svg>
-      </div>
-
-      <img class="portrait" src="Dr.Rijendra.png" width="433" height="577" alt="Rijendra in a white lab coat, looking into a microscope">
-
-      <svg class="plants" viewBox="0 0 2400 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-        <use href="#row" x="20"/><use href="#row" x="420"/><use href="#row" x="820"/><use href="#row" x="1220"/><use href="#row" x="1420"/>
-        <use href="#plant" transform="translate(1830 240) scale(0.88)"/><use href="#plant" transform="translate(2030 240) scale(0.86)"/>
-        <use href="#plant" transform="translate(1900 240) scale(1)"/><use href="#plant" transform="translate(1970 240) scale(0.98)"/>
-        <use href="#plant" transform="translate(2100 240) scale(0.58)"/><use href="#plant" transform="translate(2160 240) scale(0.44)"/><use href="#plant" transform="translate(2215 240) scale(0.4)"/>
-        <use href="#plant" transform="translate(2270 240) scale(0.43)"/><use href="#plant" transform="translate(2325 240) scale(0.4)"/><use href="#plant" transform="translate(2380 240) scale(0.44)"/>
-        <use href="#brinjal" transform="translate(1862 150) rotate(8)"/><use href="#brinjal" transform="translate(1942 140) rotate(-6)"/><use href="#brinjal" transform="translate(2012 158) rotate(10)"/>
+    <div class="photo">
+      <img src="Dr.Rijendra.png" width="433" height="577" alt="Rijendra in a white lab coat, looking into a microscope">
+      <svg viewBox="0 0 1000 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+        <rect y="196" width="1000" height="44" fill="#1E5230"/>
+        <use href="#plant" transform="translate(20 240) scale(.72)"/><use href="#plant" transform="translate(190 240) scale(.74)"/><use href="#plant" transform="translate(105 240) scale(.64)"/><use href="#plant" transform="translate(275 240) scale(.66)"/><use href="#plant" transform="translate(355 240) scale(.76)"/>
+        <use href="#plant" transform="translate(430 240) scale(.88)"/><use href="#plant" transform="translate(630 240) scale(.86)"/><use href="#plant" transform="translate(500 240)"/><use href="#plant" transform="translate(570 240) scale(.98)"/>
+        <use href="#plant" transform="translate(700 240) scale(.58)"/><use href="#plant" transform="translate(760 240) scale(.46)"/><use href="#plant" transform="translate(820 240) scale(.42)"/><use href="#plant" transform="translate(880 240) scale(.45)"/><use href="#plant" transform="translate(940 240) scale(.42)"/><use href="#plant" transform="translate(995 240) scale(.46)"/>
+        <use href="#brinjal" transform="translate(148 164) rotate(8)"/><use href="#brinjal" transform="translate(318 160) rotate(-7)"/><use href="#brinjal" transform="translate(462 150) rotate(8)"/><use href="#brinjal" transform="translate(542 140) rotate(-6)"/><use href="#brinjal" transform="translate(612 158) rotate(10)"/>
       </svg>
     </div>
 
-    <section class="ask" aria-label="Contact form">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Send your question</h2>
+
       <form id="ask-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="ac060e40-d776-4bb8-af00-2bf902923a05">
-        <input type="hidden" name="subject" value="New farm question from your website">
-        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="subject" id="subject" value="Farm question from your website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-        <fieldset class="problems">
+        <fieldset>
           <legend>What is the problem about?</legend>
-          <div class="problem-grid">
-            <label class="problem"><input type="radio" name="problem" value="Pests and insects" id="p-pest" required><svg aria-hidden="true"><use href="#view-pest"/></svg><span>Pests and insects</span></label>
-            <label class="problem"><input type="radio" name="problem" value="Plant disease" id="p-disease"><svg aria-hidden="true"><use href="#view-disease"/></svg><span>Plant disease</span></label>
-            <label class="problem"><input type="radio" name="problem" value="Soil and fertilizer" id="p-soil"><svg aria-hidden="true"><use href="#view-soil"/></svg><span>Soil and fertilizer</span></label>
-            <label class="problem"><input type="radio" name="problem" value="Water and irrigation" id="p-water"><svg aria-hidden="true"><use href="#view-water"/></svg><span>Water and irrigation</span></label>
-            <label class="problem"><input type="radio" name="problem" value="Harvest and storage" id="p-harvest"><svg aria-hidden="true"><use href="#view-harvest"/></svg><span>Harvest and storage</span></label>
-            <label class="problem"><input type="radio" name="problem" value="Something else" id="p-other"><svg aria-hidden="true"><use href="#view-other"/></svg><span>Something else</span></label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="topic" value="Pests and insects" required><svg aria-hidden="true"><use href="#i-pest"/></svg>Pests and insects</label>
+            <label class="chip"><input type="radio" name="topic" value="Plant disease"><svg aria-hidden="true"><use href="#i-disease"/></svg>Plant disease</label>
+            <label class="chip"><input type="radio" name="topic" value="Soil and fertilizer"><svg aria-hidden="true"><use href="#i-soil"/></svg>Soil and fertilizer</label>
+            <label class="chip"><input type="radio" name="topic" value="Water and irrigation"><svg aria-hidden="true"><use href="#i-water"/></svg>Water and irrigation</label>
+            <label class="chip"><input type="radio" name="topic" value="Harvest and storage"><svg aria-hidden="true"><use href="#i-harvest"/></svg>Harvest and storage</label>
+            <label class="chip"><input type="radio" name="topic" value="Something else"><svg aria-hidden="true"><use href="#i-other"/></svg>Something else</label>
           </div>
         </fieldset>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
 
         <div class="row">
           <div class="field">
@@ -183,48 +155,123 @@
 
         <div class="field">
           <label for="message">Your question</label>
-          <textarea id="message" name="message" rows="6" required aria-describedby="message-help"></textarea>
-          <p class="help" id="message-help">It helps to say when it started, how much of the field is affected, and what you have already tried.</p>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="name">Your name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="email">Your email</label>
-            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+          <textarea id="message" name="message" rows="5" maxlength="1000" required aria-describedby="message-help"></textarea>
+          <div class="under">
+            <p id="message-help">Say when it started, how much of the field is affected, and what you have tried.</p>
+            <p class="count" id="count">0 / 1000</p>
           </div>
         </div>
 
-        <button type="submit">Send my question</button>
-        <p class="error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="send" id="send">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="send-text">Send my question</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
       </form>
-
-      <div class="sent" id="sent" tabindex="-1" hidden>
-        <svg aria-hidden="true"><use href="#view-other"/></svg>
-        <h2>Your question was sent</h2>
-        <p>Rijendra will have your email address, <strong id="sent-email"></strong>, to write back to.</p>
-        <button type="button" id="again">Ask another question</button>
-      </div>
     </section>
+
+    <div class="actions">
+      <h2>Know a farmer who needs this?</h2>
+      <div class="action-row">
+        <button type="button" class="action" id="copy-link">Copy page link</button>
+        <a class="action" id="share-whatsapp" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <a class="action" id="share-facebook" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+        <button type="button" class="action" id="copy-email" hidden>Copy email address</button>
+      </div>
+    </div>
 
   </main>
 
-  <script>
-    // Sends the form without leaving the page. Without JavaScript the form still submits normally.
-    (function () {
-      var form = document.getElementById('ask-form');
-      var sent = document.getElementById('sent');
-      var error = document.getElementById('form-error');
-      var button = form.querySelector('button');
+  <!-- Pop-up after the question is sent -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="modal-card">
+      <svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 22-24"/></svg>
+      <h2 id="modal-title">Your question was sent</h2>
+      <p>Rijendra will have your email address, <strong id="sent-email"></strong>, to write back to.</p>
+      <button type="button" class="send" id="modal-close" autofocus>Close</button>
+    </div>
+  </dialog>
 
+  <!-- Small message at the bottom of the screen -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-close" aria-label="Close message">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // Write an email address between the quotes to show a "Copy email address" button
+      var CONTACT_EMAIL = '';
+
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $('ask-form');
+      var calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* ----- Dark and light mode ----- */
+      var root = document.documentElement;
+      function showTheme() { $('theme').setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); }
+      showTheme();
+      $('theme').addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+        showTheme();
+      });
+
+      /* ----- Toast message ----- */
+      var toastTimer;
+      function toast(text, isError) {
+        clearTimeout(toastTimer);
+        $('toast-text').textContent = text;
+        $('toast').classList.toggle('is-error', !!isError);
+        $('toast').classList.add('is-open');
+        if (!isError) toastTimer = setTimeout(hideToast, 3000); // errors stay until closed
+      }
+      function hideToast() { clearTimeout(toastTimer); $('toast').classList.remove('is-open'); }
+      $('toast-close').addEventListener('click', hideToast);
+
+      /* ----- Copy and share buttons ----- */
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          toast('Copied!');
+        } catch (e) {
+          toast('Your browser blocked copying. Copy this yourself: ' + text, true);
+        }
+      }
+      var page = encodeURIComponent(location.href);
+      $('share-whatsapp').href = 'https://wa.me/?text=' + page;
+      $('share-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + page;
+      $('copy-link').addEventListener('click', function () { copy(location.href); });
+      $('copy-email').hidden = !CONTACT_EMAIL;
+      $('copy-email').addEventListener('click', function () { copy(CONTACT_EMAIL); });
+
+      /* ----- Topic chips set the email subject ----- */
+      form.addEventListener('change', function (event) {
+        if (event.target.name === 'topic') $('subject').value = event.target.value + ': farm question from your website';
+      });
+
+      /* ----- Character counter ----- */
+      var message = $('message');
+      function count() {
+        $('count').textContent = message.value.length + ' / ' + message.maxLength;
+        $('count').classList.toggle('is-near', message.value.length > message.maxLength * 0.9);
+      }
+      message.addEventListener('input', count);
+      count();
+
+      /* ----- Send without reloading the page ----- */
+      function loading(on) {
+        $('send').disabled = on;
+        $('send').classList.toggle('is-loading', on);
+        $('send-text').textContent = on ? 'Sending...' : 'Send my question';
+      }
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
-        error.hidden = true;
-        button.disabled = true;
-        button.textContent = 'Sending your question';
+        hideToast();
+        loading(true);
         try {
           var response = await fetch(form.action, {
             method: 'POST',
@@ -233,24 +280,54 @@
           });
           var result = await response.json();
           if (!response.ok || !result.success) throw new Error(result.message);
-          document.getElementById('sent-email').textContent = form.elements.email.value;
+          $('sent-email').textContent = form.elements.email.value;
           form.reset();
-          form.hidden = true;
-          sent.hidden = false;
-          sent.focus();
+          $('subject').value = $('subject').defaultValue;
+          count();
+          $('modal').showModal();
+          confetti();
         } catch (e) {
-          error.textContent = 'Your question was not sent. Check your internet connection and press the button again. Everything you wrote is still here.';
-          error.hidden = false;
+          toast('Your question was not sent. Check your internet connection and try again. Everything you wrote is still here.', true);
         }
-        button.disabled = false;
-        button.textContent = 'Send my question';
+        loading(false);
       });
+      $('modal-close').addEventListener('click', function () { $('modal').close(); });
+      $('modal').addEventListener('click', function (event) { if (event.target === $('modal')) $('modal').close(); });
 
-      document.getElementById('again').addEventListener('click', function () {
-        sent.hidden = true;
-        form.hidden = false;
-        form.querySelector('input[type="radio"]').focus();
-      });
+      /* ----- Confetti ----- */
+      function confetti() {
+        if (calm.matches) return;
+        var canvas = $('confetti');
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width = innerWidth;
+        var h = canvas.height = innerHeight;
+        var colors = ['#3C8550', '#8CC26A', '#F3C860', '#8A4A93', '#3F8FB5'];
+        var bits = Array.from({ length: 130 }, function (_, i) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = 4 + Math.random() * 11;
+          return { x: w / 2, y: h * 0.4, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 5,
+                   size: 5 + Math.random() * 6, turn: Math.random() * 6, color: colors[i % colors.length] };
+        });
+        var start = performance.now();
+        (function draw(now) {
+          var age = Math.max(0, now - start) / 2600;
+          ctx.clearRect(0, 0, w, h);
+          if (age >= 1 || !$('modal').open) return;
+          ctx.globalAlpha = 1 - age * age;
+          bits.forEach(function (b) {
+            b.x += b.vx; b.y += b.vy; b.vx *= 0.98; b.vy = b.vy * 0.98 + 0.22; b.turn += 0.12;
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.rotate(b.turn);
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, b.size, b.size * 0.45, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+          requestAnimationFrame(draw);
+        })(start);
+      }
     })();
   </script>
 </body>
